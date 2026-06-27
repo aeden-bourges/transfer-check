@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Transfer Check</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+        <header>
+            <h1>Transfer Check</h1>
+            <p>
+                Test whether supported performance transfers to a similar task
+                completed independently.
+            </p>
+            <p id="progress-indicator">Step 1 of 3</p>
+        </header>
+
+        <main>
+            <section id="task-a-initial">
+                <p>Task A</p>
+                <h2>Initial attempt</h2>
+                <p>Complete this task without support. You will receive guidance only after submitting your first response.</p>
+                <article>
+                    <h3>Activation decline</h3>
+                    <p>You are a junior product operator for a project-based learning platform. A learner is considered activated after completing onboarding and creating their first project.</p>
+                    <p>Activation has fallen by 18% this week. Review the available evidence, identify the most likely cause, and recommend the next action that would best test your diagnosis.</p>
+                </article>
+                <section aria-labelledby="task-a-evidence-heading">
+                    <h3 id="task-a-evidence-heading">Available evidence</h3>
+                    <ul>
+                        <li>New sign-ups remained within 2% of their four-week average.</li>
+                        <li>Onboarding completion fell from 69% to 54%.</li>
+                        <li>A new required “Choose your project setup” step was released two days before the decline began.</li>
+                        <li>Nine of fourteen recent tickets from new users mention confusion between “guided” and “independent” setup.</li>
+                        <li>The proportion of users joining from mobile devices increased slightly.</li>
+                        <li>Acquisition-channel distribution remained broadly unchanged.</li>
+                        <li>Weekly activity among learners who had already activated remained stable.</li>
+                        <li>One highly active learner publicly complained that the certificate design looked unprofessional.</li>
+                    </ul>
+                </section>
+                <form id="task-a-initial-form">
+                    <div>
+                        <label for="task-a-diagnosis">What is the most likely cause?</label>
+                        <textarea
+                            id="task-a-diagnosis"
+                            name="diagnosis"
+                            rows="4"
+                            required
+                        ></textarea>
+                    </div>
+                    <div>
+                        <label for="task-a-evidence">What evidence supports your conclusion?</label>
+                        <textarea
+                            id="task-a-evidence"
+                            name="evidence"
+                            rows="5"
+                            required
+                        ></textarea>
+                    </div>
+                    <div>
+                        <label for="task-a-next-action">What would you do next?</label>
+                        <textarea
+                            id="task-a-next-action"
+                            name="nextAction"
+                            rows="4"
+                            required
+                        ></textarea>
+                    </div>
+                    <button type="submit">Submit initial response</button>
+                </form>
+            </section>
+
+            <section id="task-a-support" class="hidden">
+                <p>Task A</p>
+                <h2>Supported revision</h2>
+                <p>Review your original response, open only as much support as you need, and then answer the task again.</p>
+                <article>
+                    <h3>Your initial response</h3>
+                    <h4>Most likely cause</h4>
+                    <p id="initial-diagnosis-output"></p>
+                    <h4>Supporting evidence</h4>
+                    <p id="initial-evidence-output"></p>
+                    <h4>Next action</h4>
+                    <p id="initial-next-action-output"></p>
+                </article>
+                <section aria-labelledby="support-heading">
+                    <h3 id="support-heading">Progressive support</h3>
+                    <div>
+                        <button id="show-hint-1" type="button">Open support level 1</button>
+                        <p id="hint-1" class="hidden">At what stage of the user journey does the first meaningful decline appear?</p>
+                    </div>
+                    <div id="hint-level-2" class="hidden">
+                        <button id="show-hint-2" type="button">Open support level 2</button>
+                        <p id="hint-2" class="hidden">Look for three kinds of evidence: where the decline occurs, what changed shortly beforehand, and whether user behaviour or feedback suggests a mechanism.</p>
+                    </div>
+                    <div id="hint-level-3" class="hidden">
+                        <button id="show-hint-3" type="button">Open support level 3</button>
+                        <p id="hint-3" class="hidden">Treat the declining metric as a symptom rather than the cause. Form a leading hypothesis by connecting the failing stage, the timing of a relevant change, and evidence of a plausible mechanism. Then choose the lowest-cost test whose result could either support or weaken that hypothesis.</p>
+                    </div>
+                </section>
+                <form id="task-a-revision-form">
+                    <div>
+                        <label for="task-a-revision-diagnosis">What is the most likely cause?</label>
+                        <textarea
+                            id="task-a-revision-diagnosis"
+                            name="diagnosis"
+                            rows="4"
+                            required
+                        ></textarea>
+                    </div>
+                    <div>
+                        <label for="task-a-revision-evidence">What evidence supports your conclusion?</label>
+                        <textarea
+                            id="task-a-revision-evidence"
+                            name="evidence"
+                            rows="5"
+                            required
+                        ></textarea>
+                    </div>
+                    <div>
+                        <label for="task-a-revision-next-action">What would you do next?</label>
+                        <textarea
+                            id="task-a-revision-next-action"
+                            name="nextAction"
+                            rows="4"
+                            required
+                        ></textarea>
+                    </div>
+                    <button type="submit">Submit revised response</button>
+                </form>
+            </section>
+
+            <section id="task-b-transfer" class="hidden">
+                <div id="task-b-area">
+                    <p>Task B</p>
+                    <h2>Transfer check</h2>
+                    <p>Complete this parallel task independently. Your previous response and support are no longer available.</p>
+                    <article>
+                        <h3>Payment conversion decline</h3>
+                        <p>You are a junior product operator for a team-planning product. A user is considered converted after completing payment for a subscription following their trial.</p>
+                        <p>Trial-to-paid conversion has fallen by 15% over the past ten days. Review the available evidence, identify the most likely cause, and recommend the next action that would best test your diagnosis.</p>
+                    </article>
+                    <section aria-labelledby="task-b-evidence-heading">
+                        <h3 id="task-b-evidence-heading">Available evidence</h3>
+                        <ul>
+                            <li>The number of new trials remained stable.</li>
+                            <li>Trial users’ feature usage remained approximately unchanged.</li>
+                            <li>The number of users starting checkout remained stable.</li>
+                            <li>Payment completion fell primarily among users in the United Kingdom.</li>
+                            <li>A new UK postcode-validation rule was deployed three days before the decline began.</li>
+                            <li>Seven of ten recent UK billing tickets report that valid postcodes were rejected.</li>
+                            <li>Conversion outside the United Kingdom remained stable.</li>
+                            <li>A competitor announced a 20% discount during the same week.</li>
+                        </ul>
+                    </section>
+                    <form id="task-b-form">
+                        <div>
+                            <label for="task-b-diagnosis">What is the most likely cause?</label>
+                            <textarea
+                                id="task-b-diagnosis"
+                                name="diagnosis"
+                                rows="4"
+                                required
+                            ></textarea>
+                        </div>
+                        <div>
+                            <label for="task-b-evidence">What evidence supports your conclusion?</label>
+                            <textarea
+                                id="task-b-evidence"
+                                name="evidence"
+                                rows="5"
+                                required
+                            ></textarea>
+                        </div>
+                        <div>
+                            <label for="task-b-next-action">What would you do next?</label>
+                            <textarea
+                                id="task-b-next-action"
+                                name="nextAction"
+                                rows="4"
+                                required
+                            ></textarea>
+                        </div>
+                        <button type="submit">Submit transfer response</button>
+                    </form>
+                </div>
+                <div id="results-area" class="hidden">
+                    <h2>Comparison</h2>
+                    <p>Highest support level opened: <strong id="highest-hint-output"></strong></p>
+                    <section aria-labelledby="responses-heading">
+                        <h3 id="responses-heading">Saved responses</h3>
+                        <article>
+                            <h4>Task A — Initial attempt</h4>
+                            <h5>Most likely cause</h5>
+                            <p id="result-a-initial-diagnosis"></p>
+                            <h5>Supporting evidence</h5>
+                            <p id="result-a-initial-evidence"></p>
+                            <h5>Next action</h5>
+                            <p id="result-a-initial-next-action"></p>
+                        </article>
+                        <article>
+                            <h4>Task A — Supported revision</h4>
+                            <h5>Most likely cause</h5>
+                            <p id="result-a-revision-diagnosis"></p>
+                            <h5>Supporting evidence</h5>
+                            <p id="result-a-revision-evidence"></p>
+                            <h5>Next action</h5>
+                            <p id="result-a-revision-next-action"></p>
+                        </article>
+                        <article>
+                            <h4>Task B — Independent transfer</h4>
+                            <h5>Most likely cause</h5>
+                            <p id="result-b-diagnosis"></p>
+                            <h5>Supporting evidence</h5>
+                            <p id="result-b-evidence"></p>
+                            <h5>Next action</h5>
+                            <p id="result-b-next-action"></p>
+                        </article>
+                    </section>
+                    <section aria-labelledby="rubric-heading">
+                        <h3 id="rubric-heading">Shared scoring rubric</h3>
+                        <ul>
+                            <li><strong>Diagnosis: </strong>Is the leading hypothesis specific, plausible, and appropriately uncertain?</li>
+                            <li><strong>Evidence selection: </strong>Does the response prioritize the failing stage, timing, and relevant evidence?</li>
+                            <li><strong>Causal reasoning: </strong>Does it explain a plausible mechanism without treating correlation as proof?</li>
+                            <li><strong>Next action: </strong>Is the proposed test specific, low-cost, and able to support or weaken the diagnosis?</li>
+                        </ul>
+                        <p>Score every dimension from 0 to 2. Do not reward answer length, vocabulary, or polished writing.</p>
+                    </section>
+                    <form id="scoring-form">
+                        <fieldset>
+                            <legend>Task A — Initial attempt</legend>
+                            <label for="score-a-initial-diagnosis">Diagnosis</label>
+                            <select id="score-a-initial-diagnosis">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                            </select>
+                            <label for="score-a-initial-evidence">Evidence selection</label>
+                            <select id="score-a-initial-evidence">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                            </select>
+                            <label for="score-a-initial-causal">Causal reasoning</label>
+                            <select id="score-a-initial-causal">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                            </select>
+                            <label for="score-a-initial-action">Next action</label>
+                            <select id="score-a-initial-action">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                            </select>
+                        </fieldset>
+                        <fieldset>
+                            <legend>Task A — Supported revision</legend>
+                            <label for="score-a-revision-diagnosis">Diagnosis</label>
+                            <select id="score-a-revision-diagnosis">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                            </select>
+                            <label for="score-a-revision-evidence">Evidence selection</label>
+                            <select id="score-a-revision-evidence">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                            </select>
+                            <label for="score-a-revision-causal">Causal reasoning</label>
+                            <select id="score-a-revision-causal">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                            </select>
+                            <label for="score-a-revision-action">Next action</label>
+                            <select id="score-a-revision-action">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                            </select>
+                        </fieldset>
+                        <fieldset>
+                            <legend>Task B — Independent transfer</legend>
+                            <label for="score-b-diagnosis">Diagnosis</label>
+                            <select id="score-b-diagnosis">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                            </select>
+                            <label for="score-b-evidence">Evidence selection</label>
+                            <select id="score-b-evidence">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                            </select>
+                            <label for="score-b-causal">Causal reasoning</label>
+                            <select id="score-b-causal">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                            </select>
+                            <label for="score-b-action">Next action</label>
+                            <select id="score-b-action">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                            </select>
+                        </fieldset>
+                        <button type="submit">Calculate comparison</button>
+                    </form>
+                    <section id="score-results" class="hidden">
+                        <h3>Scores</h3>
+                        <p>Task A initial: <strong><span id="total-a-initial"></span>/8</strong></p>
+                        <p>Task A revision: <strong><span id="total-a-revision"></span>/8</strong></p>
+                        <p>Task B transfer: <strong><span id="total-b"></span>/8</strong></p>
+                        <p>Supported improvement: <strong id="supported-improvement"></strong></p>
+                        <p>Reliance gap: <strong id="reliance-gap"></strong></p>
+                        <p id="comparison-interpretation"></p>
+                    </section>
+                </div>
+            </section>
+        </main>
+        <script src="script.js"></script>
+    </body>
+</html>
